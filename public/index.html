@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚔️ Аркан Тартыш</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Socket.io подключается с сервера автоматически -->
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+  <!-- ===== ЭКРАН МЕНЮ ===== -->
+  <div id="screen-menu" class="screen active">
+    <div class="menu-bg">
+      <div class="rope-deco"></div>
+    </div>
+    <div class="menu-content">
+      <div class="logo-wrap">
+        <div class="logo-icon">⚔️</div>
+        <h1 class="logo-title">АРКАН<br>ТАРТЫШ</h1>
+        <p class="logo-sub">Перетягивание каната · Мультиплеер</p>
+      </div>
+      <button id="btn-find" class="btn-main" onclick="findGame()">
+        <span class="btn-text">НАЙТИ ИГРУ</span>
+        <span class="btn-shine"></span>
+      </button>
+      <p class="menu-hint">Открой эту страницу на двух устройствах/вкладках</p>
+    </div>
+  </div>
+
+  <!-- ===== ЭКРАН ОЖИДАНИЯ ===== -->
+  <div id="screen-waiting" class="screen">
+    <div class="waiting-content">
+      <div class="spinner"></div>
+      <h2>Ищем соперника...</h2>
+      <p>Попроси друга открыть эту же страницу</p>
+    </div>
+  </div>
+
+  <!-- ===== ЭКРАН ОБРАТНОГО ОТСЧЁТА ===== -->
+  <div id="screen-countdown" class="screen">
+    <div class="countdown-content">
+      <p class="countdown-label">Игра начнётся через</p>
+      <div id="countdown-num" class="countdown-num">3</div>
+    </div>
+  </div>
+
+  <!-- ===== ЭКРАН ИГРЫ ===== -->
+  <div id="screen-game" class="screen">
+
+    <!-- Заголовок с именами игроков -->
+    <div class="game-header">
+      <div class="player-label left" id="label-p1">
+        <span class="player-icon">🔴</span>
+        <span class="player-name">Игрок 1</span>
+        <span class="player-you" id="you-p1"></span>
+      </div>
+      <div class="vs-badge">VS</div>
+      <div class="player-label right" id="label-p2">
+        <span class="player-you" id="you-p2"></span>
+        <span class="player-name">Игрок 2</span>
+        <span class="player-icon">🔵</span>
+      </div>
+    </div>
+
+    <!-- Случайное событие -->
+    <div id="event-banner" class="event-banner hidden">
+      <span id="event-text">⚡ ДВОЙНАЯ СИЛА!</span>
+    </div>
+
+    <!-- ===== КАНАТ ===== -->
+    <div class="rope-arena">
+      <!-- Зона победы Player 1 (левая) -->
+      <div class="win-zone left">🏆</div>
+
+      <!-- Верёвка -->
+      <div class="rope-track">
+        <!-- Верёвка анимируется фоном -->
+        <div class="rope-visual" id="rope-visual"></div>
+        <!-- Маркер (узел) -->
+        <div class="rope-marker" id="rope-marker">
+          <div class="marker-inner"></div>
+        </div>
+        <!-- Центральная метка -->
+        <div class="rope-center-mark"></div>
+      </div>
+
+      <!-- Зона победы Player 2 (правая) -->
+      <div class="win-zone right">🏆</div>
+    </div>
+
+    <!-- Статус -->
+    <div id="status-text" class="status-text">Тяни!</div>
+
+    <!-- ===== ПОЛОСЫ ВЫНОСЛИВОСТИ ===== -->
+    <div class="stamina-bars">
+      <div class="stamina-wrap left">
+        <label>💪 Выносливость</label>
+        <div class="stamina-track">
+          <div class="stamina-fill p1" id="stamina-p1"></div>
+        </div>
+      </div>
+      <div class="stamina-wrap right">
+        <label>Выносливость 💪</label>
+        <div class="stamina-track">
+          <div class="stamina-fill p2" id="stamina-p2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== КНОПКИ УПРАВЛЕНИЯ ===== -->
+    <div class="controls">
+      <div class="control-group">
+        <!-- Кнопка тяги -->
+        <button id="btn-pull" class="btn-pull" ontouchstart="doPull()" onclick="doPull()">
+          <span>ТЯНУТЬ!</span>
+          <small>или [ПРОБЕЛ]</small>
+        </button>
+        <!-- Кнопка буста -->
+        <button id="btn-boost" class="btn-boost" onclick="doBoost()">
+          ⚡ БУСТ
+          <small>[B]</small>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== ЭКРАН ПОБЕДЫ ===== -->
+  <div id="screen-gameover" class="screen">
+    <div class="gameover-content">
+      <div class="trophy-anim" id="trophy-icon">🏆</div>
+      <h2 id="winner-text">Победитель!</h2>
+      <p id="winner-sub">Отличная игра!</p>
+      <button class="btn-main" onclick="restartGame()">
+        <span class="btn-text">🔄 СНОВА</span>
+        <span class="btn-shine"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== ЭКРАН ДИСКОННЕКТА ===== -->
+  <div id="screen-disconnect" class="screen">
+    <div class="waiting-content">
+      <div class="disconnect-icon">😔</div>
+      <h2>Соперник ушёл</h2>
+      <p>Соединение потеряно</p>
+      <button class="btn-main" onclick="location.reload()">
+        <span class="btn-text">В МЕНЮ</span>
+        <span class="btn-shine"></span>
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

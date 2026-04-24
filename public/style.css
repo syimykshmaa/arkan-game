@@ -1,0 +1,463 @@
+/* =============================================
+   АРКАН ТАРТЫШ — Стили (style.css)
+   Эстетика: этнический ретро-аркад
+   ============================================= */
+
+/* ===== ШРИФТЫ ===== */
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nunito:wght@400;700;900&display=swap');
+
+/* ===== CSS ПЕРЕМЕННЫЕ ===== */
+:root {
+  --red:       #e63946;
+  --red-dark:  #9d0208;
+  --blue:      #1d6fa4;
+  --blue-dark: #023e8a;
+  --gold:      #f4a261;
+  --gold-dark: #e76f51;
+  --bg:        #0a0a0f;
+  --bg2:       #12121a;
+  --bg3:       #1c1c28;
+  --text:      #f0ead6;
+  --text-dim:  #8a8070;
+  --rope-col:  #c9a84c;
+  --rope-dark: #7a5c1e;
+  --green:     #2d9948;
+  --radius:    12px;
+}
+
+/* ===== БАЗОВЫЕ СТИЛИ ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ===== ЭКРАНЫ ===== */
+.screen {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+.screen.active {
+  opacity: 1; pointer-events: all;
+}
+
+/* ===== МЕНЮ ===== */
+.menu-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(230,57,70,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(29,111,164,0.15) 0%, transparent 60%),
+    linear-gradient(180deg, #0a0a0f 0%, #12101a 100%);
+  overflow: hidden;
+}
+
+/* Декоративная верёвка на фоне */
+.rope-deco {
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--rope-dark) 0px, var(--rope-col) 12px,
+    var(--rope-dark) 24px
+  );
+  transform: translateY(-50%);
+  opacity: 0.15;
+}
+.rope-deco::before, .rope-deco::after {
+  content: '';
+  position: absolute;
+  top: -30px; height: 60px; width: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--rope-col) 0%, transparent 70%);
+  opacity: 0.3;
+}
+.rope-deco::before { left: 15%; }
+.rope-deco::after  { right: 15%; }
+
+.menu-content {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 28px; padding: 40px 20px;
+}
+
+.logo-wrap { text-align: center; }
+.logo-icon {
+  font-size: 64px;
+  animation: float 3s ease-in-out infinite;
+  display: block; margin-bottom: 12px;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+.logo-title {
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: clamp(42px, 10vw, 72px);
+  line-height: 1;
+  background: linear-gradient(135deg, var(--red) 0%, var(--gold) 50%, var(--blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 4px;
+  filter: drop-shadow(0 0 30px rgba(244,162,97,0.4));
+}
+
+.logo-sub {
+  font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--text-dim); margin-top: 8px;
+}
+
+.menu-hint {
+  font-size: 12px; color: var(--text-dim);
+  text-align: center; max-width: 260px;
+  line-height: 1.6;
+}
+
+/* ===== КНОПКИ ===== */
+.btn-main {
+  position: relative; overflow: hidden;
+  padding: 18px 52px; border: none; cursor: pointer;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--red) 0%, var(--gold-dark) 100%);
+  color: #fff;
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: 20px; letter-spacing: 3px;
+  box-shadow: 0 8px 32px rgba(230,57,70,0.4), 0 0 0 2px rgba(244,162,97,0.3);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(230,57,70,0.5), 0 0 0 2px rgba(244,162,97,0.5);
+}
+.btn-main:active { transform: scale(0.97); }
+
+.btn-shine {
+  position: absolute;
+  top: -50%; left: -60%;
+  width: 50%; height: 200%;
+  background: rgba(255,255,255,0.15);
+  transform: skewX(-20deg);
+  animation: shine 3s infinite 1s;
+}
+@keyframes shine {
+  0%   { left: -60%; }
+  30%  { left: 120%; }
+  100% { left: 120%; }
+}
+
+/* ===== ОЖИДАНИЕ ===== */
+.waiting-content {
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
+}
+.waiting-content h2 { font-size: 28px; color: var(--gold); }
+.waiting-content p  { color: var(--text-dim); }
+
+.spinner {
+  width: 60px; height: 60px;
+  border: 4px solid var(--bg3);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.disconnect-icon { font-size: 64px; }
+
+/* ===== ОБРАТНЫЙ ОТСЧЁТ ===== */
+.countdown-content { text-align: center; }
+.countdown-label   { font-size: 16px; color: var(--text-dim); letter-spacing: 2px; margin-bottom: 16px; }
+.countdown-num {
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: 120px; line-height: 1;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--red) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: pop 0.4s ease;
+}
+@keyframes pop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  70%  { transform: scale(1.1); }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+/* ===== ИГРОВОЙ ЭКРАН ===== */
+#screen-game {
+  flex-direction: column;
+  padding: 20px 16px;
+  gap: 16px;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(230,57,70,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(29,111,164,0.08) 0%, transparent 50%),
+    var(--bg);
+}
+
+/* ===== ЗАГОЛОВОК ===== */
+.game-header {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; max-width: 700px;
+}
+
+.player-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 15px; font-weight: 900;
+}
+.player-label.right { flex-direction: row-reverse; }
+
+.player-icon { font-size: 22px; }
+.player-name { color: var(--text); }
+.player-you  {
+  font-size: 10px; background: var(--gold); color: #000;
+  padding: 2px 7px; border-radius: 20px; font-weight: 900;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.player-you:empty { display: none; }
+
+.vs-badge {
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: 22px; color: var(--text-dim);
+  letter-spacing: 3px;
+}
+
+/* ===== СОБЫТИЕ ===== */
+.event-banner {
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+  color: #000; font-weight: 900; font-size: 14px; letter-spacing: 2px;
+  padding: 8px 24px; border-radius: 20px;
+  text-align: center; text-transform: uppercase;
+  animation: pulse-banner 0.5s ease infinite alternate;
+  width: 100%; max-width: 700px;
+}
+.event-banner.hidden { display: none; }
+@keyframes pulse-banner {
+  from { transform: scale(1); }
+  to   { transform: scale(1.02); box-shadow: 0 0 20px rgba(244,162,97,0.6); }
+}
+
+/* ===== АРЕНА КАНАТА ===== */
+.rope-arena {
+  display: flex; align-items: center;
+  width: 100%; max-width: 700px;
+  gap: 0;
+}
+
+.win-zone {
+  font-size: 28px; padding: 8px 12px;
+  background: var(--bg3); border-radius: var(--radius);
+  opacity: 0.4; transition: opacity 0.3s, transform 0.3s;
+  flex-shrink: 0;
+}
+.win-zone.glow {
+  opacity: 1;
+  animation: trophy-glow 0.6s ease infinite alternate;
+}
+@keyframes trophy-glow {
+  from { transform: scale(1); }
+  to   { transform: scale(1.15); filter: drop-shadow(0 0 12px gold); }
+}
+
+/* Дорожка каната */
+.rope-track {
+  flex: 1; height: 44px;
+  position: relative;
+  margin: 0 8px;
+}
+
+/* Визуальная верёвка */
+.rope-visual {
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 10px; transform: translateY(-50%);
+  border-radius: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--rope-dark)  0px,
+    var(--rope-col)   10px,
+    var(--rope-dark)  20px
+  );
+  background-size: 20px 10px;
+  animation: rope-move 0.3s linear infinite;
+}
+@keyframes rope-move {
+  from { background-position: 0 0; }
+  to   { background-position: 20px 0; }
+}
+
+/* Центральная отметка */
+.rope-center-mark {
+  position: absolute; top: 50%; left: 50%;
+  width: 3px; height: 28px;
+  background: var(--text-dim);
+  transform: translate(-50%, -50%);
+  border-radius: 2px; opacity: 0.5;
+}
+
+/* Маркер (узел каната) */
+.rope-marker {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px; height: 44px;
+  transition: left 0.08s ease-out;
+  z-index: 2;
+}
+.marker-inner {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff5, transparent 60%),
+              linear-gradient(135deg, var(--gold) 0%, var(--rope-dark) 100%);
+  border: 3px solid var(--gold-dark);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5), 0 0 0 3px rgba(244,162,97,0.2);
+  animation: marker-pulse 1s ease-in-out infinite alternate;
+}
+@keyframes marker-pulse {
+  from { box-shadow: 0 4px 16px rgba(0,0,0,0.5), 0 0 0 3px rgba(244,162,97,0.2); }
+  to   { box-shadow: 0 4px 20px rgba(0,0,0,0.6), 0 0 0 6px rgba(244,162,97,0.1); }
+}
+
+/* ===== СТАТУС ===== */
+.status-text {
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: 18px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--text-dim); text-align: center;
+  min-height: 28px;
+}
+
+/* ===== ВЫНОСЛИВОСТЬ ===== */
+.stamina-bars {
+  display: flex; gap: 16px;
+  width: 100%; max-width: 700px;
+}
+.stamina-wrap {
+  flex: 1; display: flex; flex-direction: column; gap: 4px;
+}
+.stamina-wrap.right { align-items: flex-end; }
+.stamina-wrap label {
+  font-size: 11px; color: var(--text-dim);
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.stamina-track {
+  width: 100%; height: 10px;
+  background: var(--bg3); border-radius: 5px;
+  overflow: hidden; border: 1px solid rgba(255,255,255,0.05);
+}
+.stamina-fill {
+  height: 100%; border-radius: 5px;
+  width: 100%;
+  transition: width 0.15s ease, background 0.3s;
+}
+.stamina-fill.p1 {
+  background: linear-gradient(90deg, var(--red-dark), var(--red));
+  float: right; /* P1 заполняется справа налево */
+}
+/* Переопределяем для p1 — идёт справа */
+.stamina-wrap.left .stamina-track {
+  direction: rtl;
+}
+.stamina-fill.p2 {
+  background: linear-gradient(90deg, var(--blue-dark), var(--blue));
+}
+
+/* Мигает когда мало */
+@keyframes stamina-low {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+.stamina-fill.low { animation: stamina-low 0.5s infinite; }
+
+/* ===== УПРАВЛЕНИЕ ===== */
+.controls {
+  width: 100%; max-width: 700px;
+}
+.control-group {
+  display: flex; gap: 12px; justify-content: center; align-items: stretch;
+}
+
+/* Кнопка тяги */
+.btn-pull {
+  flex: 1; max-width: 240px;
+  padding: 20px 16px; border: none; cursor: pointer;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+  color: #fff; font-family: 'Black Han Sans', sans-serif;
+  font-size: 22px; letter-spacing: 2px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  box-shadow: 0 6px 24px rgba(230,57,70,0.35);
+  transition: transform 0.05s, box-shadow 0.05s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-pull small {
+  font-family: 'Nunito', sans-serif;
+  font-size: 11px; opacity: 0.6; font-weight: 400;
+}
+.btn-pull:active {
+  transform: scale(0.94);
+  box-shadow: 0 2px 8px rgba(230,57,70,0.4);
+}
+.btn-pull.boosted {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  box-shadow: 0 6px 24px rgba(244,162,97,0.5);
+}
+
+/* Кнопка буста */
+.btn-boost {
+  padding: 16px 20px; border: none; cursor: pointer;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+  color: #fff; font-family: 'Black Han Sans', sans-serif;
+  font-size: 16px; letter-spacing: 1px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  box-shadow: 0 6px 24px rgba(29,111,164,0.35);
+  transition: transform 0.1s, box-shadow 0.1s, opacity 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-boost small {
+  font-family: 'Nunito', sans-serif;
+  font-size: 11px; opacity: 0.6; font-weight: 400;
+}
+.btn-boost:active { transform: scale(0.94); }
+.btn-boost:disabled {
+  opacity: 0.35; cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== КОНЕЦ ИГРЫ ===== */
+.gameover-content {
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
+  text-align: center; padding: 40px 20px;
+}
+.trophy-anim {
+  font-size: 80px;
+  animation: trophy-bounce 0.6s ease infinite alternate;
+}
+@keyframes trophy-bounce {
+  from { transform: translateY(0) rotate(-5deg); }
+  to   { transform: translateY(-12px) rotate(5deg); }
+}
+#winner-text {
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: 36px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--red) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+#winner-sub { color: var(--text-dim); font-size: 16px; }
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 480px) {
+  .logo-title { font-size: 48px; }
+  .btn-pull   { font-size: 18px; padding: 16px 12px; }
+  .btn-boost  { font-size: 14px; padding: 12px 16px; }
+  .player-name { display: none; }
+}
